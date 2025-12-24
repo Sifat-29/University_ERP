@@ -1,0 +1,52 @@
+UNIVERSITY ERP SYSTEM - RUN INSTRUCTIONS
+========================================
+
+1. PREREQUISITES
+   - Java JDK 17 or higher.
+   - MySQL Server 8.0+.
+   - Required Libraries (included in lib/ or via Maven):
+     * flatlaf-3.2.5.jar (UI Theme)
+     * mysql-connector-j-8.x.x.jar (Database Driver)
+     * jbcrypt-0.4.jar (Password Hashing)
+     * opencsv-5.12.0.jar (CSV import/export)
+
+2. CONFIGURATION (CRITICAL STEP)
+   This project uses an external configuration file to avoid hardcoded credentials.
+
+   A. Locate the file 'db_config.properties' in the project root folder.
+   B. Update the following lines to match YOUR local MySQL setup:
+
+      db.user=root
+      db.password=YOUR_MYSQL_PASSWORD
+
+   D. (Optional) If 'mysql' and 'mysqldump' commands are not in your System PATH,
+      update the 'mysql.bin.path' line to point to your MySQL bin folder:
+
+      mysql.bin.path=C:/Program Files/MySQL/MySQL Server 8.0/bin/
+
+3. DATABASE SETUP
+   A. Open MySQL Workbench.
+   B. Create the databases if they don't exist (the script handles this):
+      - auth_db
+      - erp
+   C. Run/Import the provided SQL script: 'schema.sql'.
+      - This script creates the Schema (Tables/Views) for both databases.
+
+4. HOW TO RUN
+   - Open the project in IntelliJ IDEA/
+   - Ensure all JARs are added to the Build Path/Classpath.
+   - Locate 'src/Frontend/Main.java'.
+   - Run 'Main.java'.
+
+5. TEST CREDENTIALS (Password is 'password' for all)
+
+   - Upon new run, only admin1 will exist. Login as admin1 and restore data using the db_seed.sql in database package
+
+   | Role       | Username | Password   |
+   |------------|----------|------------|
+   | Admin      | admin1   | password   |
+   | Instructor | inst1    | inst1_pass |
+   | Student    | stud1    | stud1_pass |
+   | Student    | stud2    | stud2_pass |
+
+   If the database was reset, the system automatically re-creates 'admin1' on first launch.*
